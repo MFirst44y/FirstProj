@@ -4,544 +4,1060 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Reserve Collection — Engraved Woodford Reserve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bourbon: #8b4513;
+      --bourbon:      #8b4513;
       --bourbon-dark: #5a2d0c;
-      --amber: #d4a04a;
-      --amber-light: #e8c478;
-      --cream: #f5ede0;
-      --ink: #1a1410;
-      --paper: #fbf8f3;
+      --amber:        #d4a04a;
+      --amber-light:  #e8c478;
+      --cream:        #f5ede0;
+      --ink:          #1a1410;
+      --paper:        #fbf8f3;
+      --charcoal:     #2d1f15;
     }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       color: var(--ink);
       background: var(--paper);
       line-height: 1.7;
+      overflow-x: hidden;
     }
 
-    /* ---------- Navigation ---------- */
+    /* ── NAV ── */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      background: rgba(26, 20, 16, 0.95);
-      backdrop-filter: blur(8px);
-      padding: 18px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 100;
-      border-bottom: 1px solid rgba(212, 160, 74, 0.2);
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 72px;
+      background: rgba(26,20,16,0.97);
+      backdrop-filter: blur(12px);
+      padding: 0 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(212,160,74,0.2);
     }
-    nav .brand {
+    .nav-brand {
+      font-family: 'Cinzel', Georgia, serif;
       color: var(--amber);
-      font-size: 18px;
-      letter-spacing: 4px;
+      font-size: 13px;
+      letter-spacing: 5px;
       text-transform: uppercase;
-      font-weight: bold;
     }
-    nav ul {
-      display: flex;
-      gap: 36px;
-      list-style: none;
-    }
+    nav ul { display: flex; gap: 40px; list-style: none; }
     nav a {
-      color: var(--cream);
+      font-family: 'Cinzel', Georgia, serif;
+      color: rgba(245,237,224,0.75);
       text-decoration: none;
-      font-size: 14px;
-      letter-spacing: 2px;
+      font-size: 10px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      transition: color 0.2s;
+      transition: color .3s;
     }
     nav a:hover { color: var(--amber); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-toggle span {
+      display: block; width: 22px; height: 1px;
+      background: var(--amber); margin: 5px 0; transition: all .3s;
+    }
 
-    /* ---------- Hero ---------- */
+    /* ── HERO ── */
     .hero {
       min-height: 100vh;
-      background:
-        linear-gradient(rgba(26, 20, 16, 0.75), rgba(26, 20, 16, 0.85)),
-        radial-gradient(circle at 30% 50%, #5a2d0c 0%, #1a1410 70%);
-      color: var(--cream);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
       text-align: center;
+      color: var(--cream);
       padding: 120px 20px 80px;
-      position: relative;
+      background: radial-gradient(ellipse at 20% 55%, #4a2510 0%, #1a1410 55%, #0d0b09 100%);
+    }
+    .hero-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 80% at 15% 60%, rgba(139,69,19,.35) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 85% 40%, rgba(212,160,74,.15) 0%, transparent 60%);
+      animation: glowPulse 8s ease-in-out infinite alternate;
+    }
+    @keyframes glowPulse {
+      from { opacity: .6; transform: scale(1); }
+      to   { opacity: 1;  transform: scale(1.05); }
+    }
+    #hero-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .hero-rule {
+      width: 80px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--amber), transparent);
+      margin: 0 auto 28px;
     }
     .hero .eyebrow {
+      font-family: 'Cinzel', Georgia, serif;
       color: var(--amber);
-      letter-spacing: 8px;
-      font-size: 13px;
+      letter-spacing: 8px; font-size: 10px;
       text-transform: uppercase;
-      margin-bottom: 24px;
+      margin-bottom: 18px; position: relative;
     }
     .hero h1 {
-      font-size: 72px;
-      font-weight: normal;
-      line-height: 1.1;
-      max-width: 900px;
-      margin-bottom: 24px;
-      letter-spacing: -1px;
+      font-size: 82px; font-weight: 300;
+      line-height: 1.05; max-width: 880px;
+      margin-bottom: 28px; letter-spacing: -1px;
+      position: relative;
     }
-    .hero h1 em {
-      color: var(--amber);
-      font-style: italic;
-    }
+    .hero h1 em { color: var(--amber); font-style: italic; font-weight: 400; }
     .hero .tagline {
-      font-size: 20px;
-      max-width: 600px;
-      margin-bottom: 48px;
-      color: rgba(245, 237, 224, 0.85);
-      font-style: italic;
-    }
-    .cta {
-      display: inline-block;
-      background: var(--amber);
-      color: var(--ink);
-      padding: 18px 48px;
-      text-decoration: none;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      font-size: 14px;
-      font-weight: bold;
-      font-family: Georgia, serif;
-      border: 2px solid var(--amber);
-      transition: all 0.3s;
-      cursor: pointer;
-    }
-    .cta:hover {
-      background: transparent;
-      color: var(--amber);
+      font-size: 21px; font-weight: 300; font-style: italic;
+      max-width: 560px; margin-bottom: 52px;
+      color: rgba(245,237,224,.72); position: relative;
     }
 
-    .counter {
-      margin-top: 64px;
-      padding: 20px 40px;
-      border: 1px solid rgba(212, 160, 74, 0.4);
-      display: inline-block;
-    }
-    .counter .label {
+    .cta {
+      display: inline-block; position: relative;
+      background: transparent;
       color: var(--amber);
-      letter-spacing: 4px;
-      font-size: 12px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
+      padding: 16px 52px;
+      text-decoration: none;
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 4px; text-transform: uppercase; font-size: 10px;
+      border: 1px solid var(--amber);
+      transition: color .4s; cursor: pointer; overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--amber);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .cta span { position: relative; z-index: 1; }
+    .cta:hover { color: var(--ink); }
+    .cta:hover::before { transform: scaleX(1); }
+
+    .hero-counter-row {
+      position: relative; margin-top: 72px;
+      display: flex; align-items: center; gap: 24px;
+    }
+    .hero-counter-rule { width: 60px; height: 1px; background: rgba(212,160,74,.35); }
+    .counter {
+      padding: 22px 44px; text-align: center;
+      border: 1px solid rgba(212,160,74,.3);
+      position: relative;
+    }
+    .counter::before, .counter::after {
+      content: '';
+      position: absolute; width: 7px; height: 7px;
+      border: 1px solid var(--amber);
+    }
+    .counter::before { top: -3px; left: -3px; border-right: none; border-bottom: none; }
+    .counter::after  { bottom: -3px; right: -3px; border-left: none; border-top: none; }
+    .counter .label {
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--amber); letter-spacing: 4px; font-size: 9px;
+      text-transform: uppercase; margin-bottom: 6px;
     }
     .counter .number {
-      font-size: 42px;
-      color: var(--cream);
+      font-size: 48px; font-weight: 300;
+      color: var(--cream); line-height: 1;
     }
-    .counter .number span { color: var(--amber); }
+    .counter .total {
+      font-size: 13px; color: rgba(245,237,224,.45);
+      letter-spacing: 2px; margin-top: 4px;
+    }
 
-    /* ---------- Section base ---------- */
-    section {
-      padding: 100px 40px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+    /* ── SECTION BASE ── */
+    .section-wrap { padding: 120px 40px; max-width: 1200px; margin: 0 auto; }
     .section-eyebrow {
-      color: var(--bourbon);
-      letter-spacing: 6px;
-      font-size: 13px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--bourbon); letter-spacing: 6px;
+      font-size: 10px; text-transform: uppercase; margin-bottom: 18px;
     }
     .section-title {
-      font-size: 48px;
-      font-weight: normal;
-      color: var(--ink);
-      margin-bottom: 24px;
-      line-height: 1.2;
+      font-size: 52px; font-weight: 300;
+      color: var(--ink); margin-bottom: 28px; line-height: 1.15;
     }
-    .section-title em {
-      color: var(--bourbon);
-      font-style: italic;
-    }
+    .section-title em { color: var(--bourbon); font-style: italic; }
 
-    /* ---------- The Bottle Section ---------- */
-    .bottle-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
+    /* scroll reveal */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .8s ease, transform .8s ease;
     }
-    .bottle-visual {
-      background: linear-gradient(135deg, #f5ede0 0%, #e8d5b5 100%);
-      aspect-ratio: 3/4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(139, 69, 19, 0.15);
-    }
-    /* SVG-style bottle illustration */
-    .bottle-illustration {
-      width: 55%;
-      height: 85%;
-      position: relative;
-    }
-    .bottle-neck {
-      width: 30%;
-      height: 18%;
-      background: linear-gradient(to right, #3d2817 0%, #6b4423 50%, #3d2817 100%);
-      margin: 0 auto;
-      border-radius: 4px 4px 0 0;
-    }
-    .bottle-cap {
-      width: 32%;
-      height: 4%;
-      background: #1a1410;
-      margin: 0 auto;
-      border-radius: 4px 4px 0 0;
-    }
-    .bottle-body {
-      width: 100%;
-      height: 78%;
-      background: linear-gradient(to right, #5a2d0c 0%, #c87a2a 30%, #d4a04a 50%, #c87a2a 70%, #5a2d0c 100%);
-      border-radius: 8px;
-      position: relative;
-      box-shadow: inset 0 0 40px rgba(0,0,0,0.3);
-    }
-    .bottle-label {
-      position: absolute;
-      top: 30%;
-      left: 10%;
-      right: 10%;
-      bottom: 20%;
-      background: var(--cream);
-      padding: 16px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .bottle-label .brand {
-      font-size: 12px;
-      letter-spacing: 2px;
-      color: var(--bourbon-dark);
-      text-transform: uppercase;
-      font-weight: bold;
-    }
-    .bottle-label .reserve {
-      font-size: 10px;
-      letter-spacing: 4px;
-      color: var(--bourbon);
-      text-transform: uppercase;
-      margin-top: 4px;
-    }
-    .bottle-label .ornament {
-      width: 40px;
-      height: 1px;
-      background: var(--bourbon);
-      margin: 8px auto;
-    }
-    .bottle-label .engraving {
-      font-style: italic;
-      font-size: 9px;
-      color: var(--bourbon-dark);
-      margin-top: 4px;
-    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+    .reveal-d3 { transition-delay: .3s; }
+    .reveal-d4 { transition-delay: .4s; }
 
-    .bottle-copy h2 {
-      font-size: 42px;
-      font-weight: normal;
-      margin-bottom: 24px;
-      line-height: 1.2;
+    /* ── BOTTLE SECTION ── */
+    .bottle-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 100px; align-items: center;
     }
-    .bottle-copy h2 em {
-      color: var(--bourbon);
-      font-style: italic;
+    .bottle-svg-wrap {
+      display: flex; justify-content: center; align-items: center;
+      padding: 48px;
+      background: linear-gradient(135deg, #f0e6d3, #e8d5b5 50%, #f5ede0);
+      position: relative; overflow: hidden;
     }
+    .bottle-svg-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 50% 80% at 20% 50%, rgba(212,160,74,.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 80% 30%, rgba(139,69,19,.05) 0%, transparent 60%);
+    }
+    .bottle-svg-wrap svg {
+      width: 210px; height: auto; position: relative;
+      filter: drop-shadow(0 24px 64px rgba(90,45,12,.4));
+    }
+    .bottle-copy .section-title { font-size: 40px; }
     .bottle-copy p {
-      font-size: 17px;
-      margin-bottom: 20px;
-      color: #3d3530;
+      font-size: 18px; font-weight: 300; color: #4a3d32;
+      margin-bottom: 20px; line-height: 1.9;
     }
-    .specs {
-      margin-top: 32px;
-      border-top: 1px solid #d8cdb8;
-      padding-top: 24px;
-    }
+    .specs { margin-top: 40px; border-top: 1px solid rgba(212,160,74,.3); }
     .spec-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid #ebe3d2;
-      font-size: 15px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(212,160,74,.12);
+      font-size: 16px;
     }
     .spec-row .label {
-      color: var(--bourbon);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 12px;
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--bourbon); text-transform: uppercase;
+      letter-spacing: 2px; font-size: 9px;
     }
+    .spec-row .value { color: var(--ink); font-weight: 300; }
 
-    /* ---------- The Engraving Section ---------- */
-    .engraving-section {
-      background: linear-gradient(180deg, #1a1410 0%, #2d1f15 100%);
-      color: var(--cream);
-      max-width: 100%;
-      margin: 0;
-      text-align: center;
-    }
-    .engraving-section .section-eyebrow { color: var(--amber); }
-    .engraving-section .section-title { color: var(--cream); max-width: 700px; margin: 0 auto 32px; }
-    .engraving-section .section-title em { color: var(--amber); }
-    .engraving-detail {
-      max-width: 700px;
-      margin: 0 auto;
-      font-size: 18px;
-      line-height: 1.9;
-      color: rgba(245, 237, 224, 0.8);
-    }
-    .engraving-features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 48px;
-      margin-top: 80px;
-      max-width: 1000px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .feature {
-      text-align: center;
-    }
-    .feature .icon {
-      font-size: 28px;
-      color: var(--amber);
-      margin-bottom: 16px;
-      letter-spacing: 4px;
-    }
-    .feature h3 {
-      font-size: 20px;
-      color: var(--cream);
-      margin-bottom: 12px;
-      font-weight: normal;
-      font-style: italic;
-    }
-    .feature p {
-      font-size: 15px;
-      color: rgba(245, 237, 224, 0.7);
-      line-height: 1.7;
-    }
-
-    /* ---------- Scarcity banner ---------- */
-    .scarcity {
-      background: var(--amber);
-      color: var(--ink);
-      text-align: center;
-      padding: 32px;
-      max-width: 100%;
-      margin: 0;
-    }
-    .scarcity p {
-      font-size: 18px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-    .scarcity strong { font-size: 22px; }
-
-    /* ---------- Reserve / CTA section ---------- */
-    .reserve {
-      text-align: center;
+    /* ── TASTING ── */
+    #tasting { background: var(--ink); }
+    .tasting-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      max-width: 1200px; margin: 0 auto;
       padding: 120px 40px;
     }
-    .reserve .section-title {
-      max-width: 700px;
-      margin: 0 auto 32px;
+    #tasting .section-eyebrow { color: var(--amber); }
+    #tasting .section-title  { color: var(--cream); }
+    #tasting .section-title em { color: var(--amber); }
+    .tasting-copy p {
+      font-size: 18px; font-weight: 300; font-style: italic;
+      color: rgba(245,237,224,.7); line-height: 1.9; margin-bottom: 36px;
+    }
+    .taste-bar { margin-bottom: 28px; }
+    .taste-bar-header {
+      display: flex; justify-content: space-between; margin-bottom: 8px;
+    }
+    .taste-bar-label {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 9px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--amber);
+    }
+    .taste-bar-value { font-size: 13px; color: rgba(245,237,224,.45); font-style: italic; }
+    .taste-bar-track { height: 2px; background: rgba(212,160,74,.15); }
+    .taste-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--bourbon), var(--amber));
+      width: 0%;
+      transition: width 1.4s cubic-bezier(.16,1,.3,1);
+    }
+    .taste-bar-fill.animated { width: var(--fill); }
+
+    /* ── CRAFT ── */
+    #craft { background: linear-gradient(180deg, #2d1f15, #1a1410); }
+    .craft-inner { max-width: 1200px; margin: 0 auto; padding: 120px 40px; }
+    .craft-intro { text-align: center; max-width: 600px; margin: 0 auto 88px; }
+    .craft-intro p {
+      font-size: 18px; font-style: italic; font-weight: 300;
+      color: rgba(245,237,224,.6);
+    }
+    #craft .section-eyebrow { color: var(--amber); }
+    #craft .section-title   { color: var(--cream); }
+    #craft .section-title em { color: var(--amber); }
+    .craft-steps {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 2px; position: relative;
+    }
+    .craft-steps::before {
+      content: '';
+      position: absolute; top: 28px;
+      left: 12.5%; right: 12.5%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--amber), transparent);
+    }
+    .craft-step { text-align: center; padding: 0 20px; }
+    .step-number {
+      width: 56px; height: 56px;
+      border: 1px solid rgba(212,160,74,.5);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13px; color: var(--amber);
+      background: #2d1f15; position: relative; z-index: 1;
+    }
+    .craft-step h3 {
+      font-size: 21px; font-weight: 400; font-style: italic;
+      color: var(--cream); margin-bottom: 12px;
+    }
+    .craft-step p {
+      font-size: 14px; font-weight: 300;
+      color: rgba(245,237,224,.5); line-height: 1.8;
+    }
+
+    /* ── ENGRAVING ── */
+    #engraving { background: var(--paper); }
+    .engraving-inner { max-width: 1200px; margin: 0 auto; padding: 120px 40px; }
+    .engraving-header { text-align: center; margin-bottom: 80px; }
+    .engraving-header p {
+      font-size: 18px; font-style: italic; font-weight: 300;
+      color: #6b5c4e; max-width: 520px; margin: 0 auto;
+    }
+    .engraving-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+    .engraving-preview {
+      background: linear-gradient(135deg, #f0e6d3, #e8d5b5);
+      padding: 52px 40px; text-align: center;
+      border: 1px solid rgba(139,69,19,.15);
+      position: relative;
+    }
+    .engraving-preview::before { content: ''; position: absolute; top: 12px; left: 12px;  width: 16px; height: 16px; border-top: 1px solid var(--bourbon); border-left: 1px solid var(--bourbon); }
+    .engraving-preview::after  { content: ''; position: absolute; bottom: 12px; right: 12px; width: 16px; height: 16px; border-bottom: 1px solid var(--bourbon); border-right: 1px solid var(--bourbon); }
+
+    .preview-label {
+      border: 2px solid var(--bourbon-dark);
+      padding: 28px 22px; background: var(--cream);
+      max-width: 260px; margin: 0 auto; position: relative;
+    }
+    .preview-label::before {
+      content: '';
+      position: absolute; inset: 5px;
+      border: 1px solid rgba(139,69,19,.25);
+      pointer-events: none;
+    }
+    .preview-label .pl-brand {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px; letter-spacing: 3px;
+      color: var(--bourbon-dark); text-transform: uppercase;
+    }
+    .preview-label .pl-sub {
+      font-size: 9px; letter-spacing: 4px;
+      color: var(--bourbon); text-transform: uppercase; margin-bottom: 14px;
+    }
+    .preview-label hr { border: none; border-top: 1px solid var(--bourbon); width: 60px; margin: 8px auto 14px; }
+    .preview-label .pl-edition {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 9px; letter-spacing: 2px; color: var(--bourbon); margin-bottom: 14px;
+    }
+    .preview-label .pl-inscription {
+      font-size: 14px; font-style: italic; font-weight: 300;
+      color: var(--ink); line-height: 1.7; min-height: 52px;
+    }
+    .engraving-caption {
+      margin-top: 22px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 9px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--bourbon);
+    }
+
+    .engraving-form h3 {
+      font-size: 30px; font-weight: 400; font-style: italic;
+      color: var(--ink); margin-bottom: 8px;
+    }
+    .engraving-form > p {
+      font-size: 16px; font-weight: 300; color: #6b5c4e; margin-bottom: 36px;
+    }
+    .form-group { margin-bottom: 22px; }
+    .form-group label {
+      display: block;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 9px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--bourbon); margin-bottom: 8px;
+    }
+    .form-group input {
+      width: 100%; background: transparent;
+      border: none; border-bottom: 1px solid rgba(139,69,19,.4);
+      padding: 8px 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px; font-style: italic; color: var(--ink);
+      outline: none; transition: border-color .3s;
+    }
+    .form-group input:focus { border-color: var(--bourbon); }
+    .form-group input::placeholder { color: rgba(90,45,12,.3); }
+    .engraving-note {
+      font-size: 13px; font-style: italic;
+      color: #906e5d; margin-top: 28px; line-height: 1.8;
+    }
+
+    /* ── FEATURES ── */
+    #features { background: linear-gradient(180deg, #1a1410, #2d1f15); }
+    .features-inner { max-width: 1200px; margin: 0 auto; padding: 120px 40px; text-align: center; }
+    #features .section-eyebrow { color: var(--amber); }
+    #features .section-title  { color: var(--cream); max-width: 560px; margin: 0 auto 16px; }
+    #features .section-title em { color: var(--amber); }
+    .features-sub {
+      font-size: 18px; font-style: italic; font-weight: 300;
+      color: rgba(245,237,224,.55); max-width: 500px; margin: 0 auto 80px;
+    }
+    .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+    .feature-card {
+      padding: 52px 28px;
+      border: 1px solid rgba(212,160,74,.12);
+      position: relative; transition: border-color .4s;
+    }
+    .feature-card:hover { border-color: rgba(212,160,74,.4); }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 36px; height: 1px; background: var(--amber);
+    }
+    .feature-numeral {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 80px; font-weight: 300;
+      color: rgba(212,160,74,.09); line-height: 1;
+      position: absolute; top: 14px; right: 16px;
+    }
+    .feature-icon { width: 48px; height: 48px; margin: 0 auto 28px; }
+    .feature-card h3 {
+      font-size: 22px; font-weight: 400; font-style: italic;
+      color: var(--cream); margin-bottom: 16px;
+    }
+    .feature-card p {
+      font-size: 15px; font-weight: 300;
+      color: rgba(245,237,224,.55); line-height: 1.85;
+    }
+
+    /* ── SCARCITY ── */
+    .scarcity { background: var(--amber); padding: 36px; text-align: center; }
+    .scarcity p {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .scarcity strong { color: var(--bourbon-dark); }
+
+    /* ── RESERVE / CTA ── */
+    #reserve { background: var(--paper); }
+    .reserve-inner {
+      max-width: 800px; margin: 0 auto;
+      padding: 140px 40px; text-align: center;
+    }
+    .reserve-inner .section-title { max-width: 580px; margin: 0 auto 16px; }
+    .reserve-divider {
+      width: 60px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--bourbon), transparent);
+      margin: 0 auto 52px;
     }
     .price-tag {
-      font-size: 56px;
-      color: var(--bourbon);
-      margin: 32px 0 8px;
+      font-size: 76px; font-weight: 300;
+      color: var(--bourbon); line-height: 1; margin-bottom: 8px;
     }
     .price-tag .currency {
-      font-size: 28px;
-      vertical-align: top;
-      margin-right: 4px;
+      font-size: 32px; vertical-align: top;
+      margin-top: 16px; display: inline-block;
     }
     .price-sub {
-      color: #806e5d;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      font-size: 12px;
-      margin-bottom: 40px;
+      font-family: 'Cinzel', Georgia, serif;
+      color: #806e5d; letter-spacing: 4px;
+      text-transform: uppercase; font-size: 10px; margin-bottom: 52px;
     }
-    .reserve-cta {
-      background: var(--bourbon-dark);
-      color: var(--cream);
-      border-color: var(--bourbon-dark);
-    }
-    .reserve-cta:hover {
-      background: transparent;
-      color: var(--bourbon-dark);
-    }
+    .cta-dark { background: var(--bourbon-dark); color: var(--cream); border-color: var(--bourbon-dark); }
+    .cta-dark::before { background: var(--amber); }
+    .cta-dark:hover { color: var(--ink); border-color: var(--amber); }
     .fine-print {
-      margin-top: 32px;
-      font-size: 13px;
-      color: #806e5d;
-      font-style: italic;
+      margin-top: 36px; font-size: 13px; font-style: italic;
+      color: #a08878; line-height: 1.9;
     }
 
-    /* ---------- Footer ---------- */
+    /* ── FOOTER ── */
     footer {
       background: var(--ink);
-      color: rgba(245, 237, 224, 0.6);
-      padding: 60px 40px 40px;
-      text-align: center;
-      font-size: 13px;
+      padding: 72px 40px 48px; text-align: center;
     }
-    footer .footer-brand {
-      color: var(--amber);
-      letter-spacing: 6px;
-      text-transform: uppercase;
-      font-size: 16px;
-      margin-bottom: 16px;
+    .footer-brand {
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--amber); letter-spacing: 6px;
+      text-transform: uppercase; font-size: 14px; margin-bottom: 20px;
     }
-    footer .disclaimer {
-      max-width: 700px;
-      margin: 24px auto 0;
-      line-height: 1.7;
-      font-size: 11px;
-      color: rgba(245, 237, 224, 0.4);
-      text-transform: uppercase;
-      letter-spacing: 1px;
+    .footer-rule { width: 40px; height: 1px; background: rgba(212,160,74,.35); margin: 0 auto 24px; }
+    footer > p { font-size: 14px; font-style: italic; color: rgba(245,237,224,.5); margin-bottom: 8px; }
+    .footer-links {
+      display: flex; justify-content: center;
+      gap: 40px; margin: 32px 0; list-style: none;
+    }
+    .footer-links a {
+      font-family: 'Cinzel', Georgia, serif;
+      color: rgba(245,237,224,.35); text-decoration: none;
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      transition: color .3s;
+    }
+    .footer-links a:hover { color: var(--amber); }
+    .disclaimer {
+      max-width: 700px; margin: 24px auto 0;
+      font-size: 10px; line-height: 1.9;
+      color: rgba(245,237,224,.22);
+      text-transform: uppercase; letter-spacing: 1px;
     }
 
-    /* ---------- Responsive ---------- */
-    @media (max-width: 800px) {
-      nav { padding: 16px 20px; }
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
       nav ul { display: none; }
-      .hero h1 { font-size: 44px; }
-      .hero .tagline { font-size: 17px; }
-      .section-title { font-size: 32px; }
-      .bottle-section { grid-template-columns: 1fr; gap: 48px; }
-      .engraving-features { grid-template-columns: 1fr; gap: 32px; }
-      section { padding: 60px 20px; }
-      .price-tag { font-size: 42px; }
+      nav ul.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 72px; left: 0; right: 0;
+        background: var(--ink); padding: 32px 40px; gap: 24px;
+        border-bottom: 1px solid rgba(212,160,74,.2);
+      }
+      .nav-toggle { display: block; }
+      .hero h1 { font-size: 50px; }
+      .hero .tagline { font-size: 18px; }
+      .bottle-layout,
+      .tasting-layout,
+      .engraving-layout { grid-template-columns: 1fr; gap: 48px; }
+      .craft-steps { grid-template-columns: repeat(2,1fr); gap: 48px; }
+      .craft-steps::before { display: none; }
+      .features-grid { grid-template-columns: 1fr; gap: 2px; }
+      .section-title { font-size: 38px; }
+      .section-wrap,
+      .craft-inner,
+      .tasting-layout,
+      .features-inner,
+      .engraving-inner,
+      .reserve-inner { padding-left: 20px; padding-right: 20px; }
+      .price-tag { font-size: 60px; }
+    }
+    @media (max-width: 500px) {
+      .hero h1 { font-size: 38px; }
+      .craft-steps { grid-template-columns: 1fr; }
+      .hero-counter-row { flex-direction: column; }
+      .hero-counter-rule { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="brand">The Reserve Collection</div>
-    <ul>
-      <li><a href="#bottle">The Bottle</a></li>
-      <li><a href="#engraving">The Engraving</a></li>
-      <li><a href="#reserve">Reserve Yours</a></li>
-    </ul>
-  </nav>
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-brand">The Reserve Collection</div>
+  <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="nav-links">
+    <li><a href="#bottle">The Bottle</a></li>
+    <li><a href="#tasting">Tasting Notes</a></li>
+    <li><a href="#craft">The Craft</a></li>
+    <li><a href="#engraving">Engraving</a></li>
+    <li><a href="#reserve">Reserve Yours</a></li>
+  </ul>
+</nav>
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="eyebrow">A Limited Release</div>
-    <h1>One hundred bottles.<br><em>Each one, a keepsake.</em></h1>
-    <p class="tagline">Hand-engraved Woodford Reserve, finished one bottle at a time. When they're gone, they're gone for good.</p>
-    <a href="#reserve" class="cta">Reserve Yours</a>
+<!-- ── HERO ── -->
+<header class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-glow"></div>
+
+  <div class="eyebrow reveal">A Limited Release &middot; 100 Bottles Only</div>
+  <div class="hero-rule reveal reveal-d1"></div>
+  <h1 class="reveal reveal-d1">One hundred bottles.<br><em>Each one, a keepsake.</em></h1>
+  <p class="tagline reveal reveal-d2">Hand-engraved Woodford Reserve, finished one bottle at a time. When they're gone, they're gone for good.</p>
+  <a href="#reserve" class="cta reveal reveal-d3"><span>Reserve Yours</span></a>
+
+  <div class="hero-counter-row reveal reveal-d4">
+    <div class="hero-counter-rule"></div>
     <div class="counter">
       <div class="label">Bottles Remaining</div>
-      <div class="number"><span id="bottles-left">100</span> / 100</div>
+      <div class="number" id="bottles-left">—</div>
+      <div class="total">of 100</div>
     </div>
-  </header>
-
-  <!-- THE BOTTLE -->
-  <section id="bottle" class="bottle-section">
-    <div class="bottle-visual">
-      <div class="bottle-illustration">
-        <div class="bottle-cap"></div>
-        <div class="bottle-neck"></div>
-        <div class="bottle-body">
-          <div class="bottle-label">
-            <div class="brand">Woodford</div>
-            <div class="reserve">Reserve</div>
-            <div class="ornament"></div>
-            <div class="engraving">Engraved for you</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="bottle-copy">
-      <div class="section-eyebrow">The Spirit</div>
-      <h2>Woodford Reserve <em>Kentucky Straight Bourbon</em></h2>
-      <p>We start with full 750 ml bottles of Woodford Reserve Distiller's Select — a rich, layered Kentucky bourbon with notes of dried fruit, vanilla, toasted oak, and a long, warm finish.</p>
-      <p>Then we make each one yours. Every bottle in this collection is individually numbered and hand-engraved with a custom inscription of your choice.</p>
-      <div class="specs">
-        <div class="spec-row"><span class="label">Distillery</span><span>Woodford Reserve, Versailles KY</span></div>
-        <div class="spec-row"><span class="label">Volume</span><span>750 ml</span></div>
-        <div class="spec-row"><span class="label">ABV</span><span>45.2%</span></div>
-        <div class="spec-row"><span class="label">Edition Size</span><span>100 bottles</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ENGRAVING -->
-  <section id="engraving" class="engraving-section">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 100px 40px;">
-      <div class="section-eyebrow">The Engraving</div>
-      <h2 class="section-title">A finish you won't find <em>anywhere else</em>.</h2>
-      <p class="engraving-detail">Each bottle is engraved by hand using a precision diamond stylus — no stickers, no decals, no transfers. The artwork is cut directly into the glass, then highlighted in 24-karat gold leaf. The result is permanent, dishwasher-safe, and built to be passed down.</p>
-
-      <div class="engraving-features">
-        <div class="feature">
-          <div class="icon">— I —</div>
-          <h3>Your Inscription</h3>
-          <p>Up to four lines of personalized text. A name, a date, an inside joke, a toast. We'll send a proof before any glass is touched.</p>
-        </div>
-        <div class="feature">
-          <div class="icon">— II —</div>
-          <h3>Hand-Cut Glass</h3>
-          <p>Engraved by a single master craftsman in our Louisville studio. No two bottles are identical.</p>
-        </div>
-        <div class="feature">
-          <div class="icon">— III —</div>
-          <h3>Numbered Edition</h3>
-          <p>Each bottle is numbered 01 through 100 on the base, with a matching certificate of authenticity.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCARCITY -->
-  <div class="scarcity">
-    <p>Only <strong>100</strong> bottles. Reservations close when the last one is claimed.</p>
+    <div class="hero-counter-rule"></div>
   </div>
+</header>
 
-  <!-- RESERVE -->
-  <section id="reserve" class="reserve">
-    <div class="section-eyebrow">Reserve Yours</div>
-    <h2 class="section-title">Claim one of the <em>hundred</em>.</h2>
-    <div class="price-tag"><span class="currency">$</span>295</div>
-    <div class="price-sub">Per bottle, engraved and shipped</div>
-    <a href="mailto:orders@reservecollection.example" class="cta reserve-cta">Begin Your Order</a>
-    <p class="fine-print">Shipping included to all 50 US states. Allow 3–4 weeks for engraving and delivery. Must be 21+ to order.</p>
-  </section>
+<!-- ── THE BOTTLE ── -->
+<section id="bottle">
+  <div class="section-wrap bottle-layout">
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-brand">The Reserve Collection</div>
-    <p>A limited release. 100 bottles. 100 stories.</p>
-    <p class="disclaimer">Please drink responsibly. Woodford Reserve is a registered trademark of Brown-Forman Corporation. This is a hypothetical demonstration page and is not affiliated with or endorsed by Woodford Reserve or Brown-Forman.</p>
-  </footer>
+    <!-- SVG Bottle Illustration -->
+    <div class="bottle-svg-wrap reveal">
+      <svg viewBox="0 0 220 570" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#1e1208"/>
+            <stop offset="14%"  stop-color="#7a3c18"/>
+            <stop offset="34%"  stop-color="#c97b2e"/>
+            <stop offset="50%"  stop-color="#e8a848"/>
+            <stop offset="66%"  stop-color="#c97b2e"/>
+            <stop offset="86%"  stop-color="#7a3c18"/>
+            <stop offset="100%" stop-color="#1e1208"/>
+          </linearGradient>
+          <linearGradient id="neck-g" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#160e06"/>
+            <stop offset="30%"  stop-color="#5a2d0c"/>
+            <stop offset="50%"  stop-color="#7a4520"/>
+            <stop offset="70%"  stop-color="#5a2d0c"/>
+            <stop offset="100%" stop-color="#160e06"/>
+          </linearGradient>
+          <linearGradient id="wax" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#111111"/>
+            <stop offset="100%" stop-color="#1e1208"/>
+          </linearGradient>
+          <linearGradient id="hi" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="white" stop-opacity="0"/>
+            <stop offset="28%"  stop-color="white" stop-opacity="0.14"/>
+            <stop offset="48%"  stop-color="white" stop-opacity="0.26"/>
+            <stop offset="52%"  stop-color="white" stop-opacity="0.26"/>
+            <stop offset="72%"  stop-color="white" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="white" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="lbl" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#faf5ee"/>
+            <stop offset="100%" stop-color="#ecddc6"/>
+          </linearGradient>
+          <linearGradient id="seal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#c0392b"/>
+            <stop offset="100%" stop-color="#8e1c14"/>
+          </linearGradient>
+        </defs>
 
-  <script>
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', e => {
-        e.preventDefault();
-        const target = document.querySelector(link.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-  </script>
+        <!-- Drop shadow base -->
+        <ellipse cx="110" cy="538" rx="60" ry="9" fill="#0a0806" opacity="0.45"/>
 
+        <!-- Bottle body -->
+        <path d="M 52 228 L 50 508 Q 50 528 110 530 Q 170 528 170 508 L 168 228 Z" fill="url(#bg)"/>
+        <!-- Shoulder -->
+        <path d="M 86 152 Q 50 182 52 228 L 168 228 Q 170 182 134 152 Z" fill="url(#bg)"/>
+        <!-- Neck -->
+        <rect x="89" y="64" width="42" height="88" rx="4" fill="url(#neck-g)"/>
+        <!-- Wax cap -->
+        <path d="M 84 28 Q 84 16 110 13 Q 136 16 136 28 L 136 70 Q 136 78 110 78 Q 84 78 84 70 Z" fill="url(#wax)"/>
+        <!-- Wax drips -->
+        <path d="M 90 74 Q 88 84 86 81 Q 84 78 86 73" fill="#1a1208" opacity="0.7"/>
+        <path d="M 126 74 Q 128 86 130 83 Q 132 79 130 73" fill="#1a1208" opacity="0.7"/>
+        <!-- Cork strip -->
+        <rect x="97" y="11" width="26" height="4" rx="2" fill="#9a7820"/>
+
+        <!-- Glass highlights -->
+        <path d="M 52 228 L 50 508 Q 50 528 110 530 Q 170 528 170 508 L 168 228 Z" fill="url(#hi)"/>
+        <path d="M 86 152 Q 50 182 52 228 L 168 228 Q 170 182 134 152 Z" fill="url(#hi)"/>
+        <rect x="89" y="64" width="42" height="88" rx="4" fill="url(#hi)"/>
+        <!-- Thin edge highlight -->
+        <line x1="68" y1="228" x2="65" y2="500" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+
+        <!-- Label -->
+        <rect x="62" y="254" width="96" height="200" rx="2" fill="url(#lbl)"/>
+        <rect x="67" y="259" width="86" height="190" rx="1" fill="none" stroke="#8b4513" stroke-width="0.7" stroke-dasharray="2,2"/>
+
+        <!-- Label content -->
+        <text x="110" y="284" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#3d1f0a" letter-spacing="2.5" font-weight="bold">WOODFORD</text>
+        <text x="110" y="298" text-anchor="middle" font-family="Georgia,serif" font-size="7"   fill="#8b4513" letter-spacing="4">RESERVE</text>
+        <line x1="76" y1="305" x2="144" y2="305" stroke="#8b4513" stroke-width="0.6"/>
+        <line x1="80" y1="307" x2="140" y2="307" stroke="rgba(139,69,19,.25)" stroke-width="0.3"/>
+        <text x="110" y="322" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" fill="#5a2d0c" font-style="italic">Distiller's Select</text>
+        <text x="110" y="336" text-anchor="middle" font-family="Georgia,serif" font-size="6"   fill="#8b4513" letter-spacing="1">45.2% ALC. BY VOL.</text>
+        <line x1="80" y1="343" x2="140" y2="343" stroke="rgba(139,69,19,.25)" stroke-width="0.3"/>
+        <line x1="76" y1="345" x2="144" y2="345" stroke="#8b4513" stroke-width="0.6"/>
+        <text x="110" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" fill="#5a2d0c" letter-spacing="0.5">KENTUCKY STRAIGHT</text>
+        <text x="110" y="371" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" fill="#5a2d0c" letter-spacing="0.5">BOURBON WHISKEY</text>
+        <text x="110" y="387" text-anchor="middle" font-family="Georgia,serif" font-size="6"   fill="#8b4513" letter-spacing="2">No. 047 / 100</text>
+        <line x1="80" y1="394" x2="140" y2="394" stroke="rgba(139,69,19,.2)" stroke-width="0.3"/>
+        <text x="110" y="410" text-anchor="middle" font-family="Georgia,serif" font-size="8"   fill="#3d1f0a" font-style="italic">"For the finest</text>
+        <text x="110" y="422" text-anchor="middle" font-family="Georgia,serif" font-size="8"   fill="#3d1f0a" font-style="italic">father I've known"</text>
+        <text x="110" y="440" text-anchor="middle" font-family="Georgia,serif" font-size="6"   fill="#8b4513" letter-spacing="1">750 ML</text>
+
+        <!-- Wax seal on neck -->
+        <circle cx="110" cy="82" r="14" fill="url(#seal)"/>
+        <circle cx="110" cy="82" r="10" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+        <text x="110" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="rgba(255,255,255,0.7)" font-weight="bold">WR</text>
+      </svg>
+    </div>
+
+    <!-- Copy -->
+    <div class="bottle-copy">
+      <div class="section-eyebrow reveal">The Spirit</div>
+      <h2 class="section-title reveal reveal-d1">Woodford Reserve <em>Kentucky Straight Bourbon</em></h2>
+      <p class="reveal reveal-d2">We start with full 750 ml bottles of Woodford Reserve Distiller's Select — a rich, layered Kentucky bourbon with notes of dried fruit, vanilla, toasted oak, and a long, warm finish.</p>
+      <p class="reveal reveal-d3">Then we make each one yours. Every bottle is individually numbered and hand-engraved with a custom inscription of your choice, cut directly into the glass.</p>
+      <div class="specs reveal reveal-d4">
+        <div class="spec-row"><span class="label">Distillery</span><span class="value">Woodford Reserve, Versailles KY</span></div>
+        <div class="spec-row"><span class="label">Volume</span><span class="value">750 ml</span></div>
+        <div class="spec-row"><span class="label">ABV</span><span class="value">45.2%</span></div>
+        <div class="spec-row"><span class="label">Mash Bill</span><span class="value">72% Corn · 18% Rye · 10% Malt</span></div>
+        <div class="spec-row"><span class="label">Maturation</span><span class="value">New charred American oak, 5–7 yrs</span></div>
+        <div class="spec-row"><span class="label">Edition Size</span><span class="value">100 bottles total</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TASTING NOTES ── -->
+<section id="tasting">
+  <div class="tasting-layout">
+    <div class="tasting-copy">
+      <div class="section-eyebrow reveal">Flavor Profile</div>
+      <h2 class="section-title reveal reveal-d1">A sip worth <em>remembering</em>.</h2>
+      <p class="reveal reveal-d2">Rich and creamy on the nose, with warm tobacco and spice on the palate. The finish is long, smooth, and faintly sweet — exactly the kind of bourbon that deserves a story.</p>
+      <div class="taste-bars">
+        <div class="taste-bar reveal reveal-d2">
+          <div class="taste-bar-header"><span class="taste-bar-label">Vanilla &amp; Oak</span><span class="taste-bar-value">Dominant</span></div>
+          <div class="taste-bar-track"><div class="taste-bar-fill" style="--fill:92%"></div></div>
+        </div>
+        <div class="taste-bar reveal reveal-d3">
+          <div class="taste-bar-header"><span class="taste-bar-label">Dried Fruit</span><span class="taste-bar-value">Prominent</span></div>
+          <div class="taste-bar-track"><div class="taste-bar-fill" style="--fill:78%"></div></div>
+        </div>
+        <div class="taste-bar reveal reveal-d3">
+          <div class="taste-bar-header"><span class="taste-bar-label">Dark Chocolate</span><span class="taste-bar-value">Moderate</span></div>
+          <div class="taste-bar-track"><div class="taste-bar-fill" style="--fill:65%"></div></div>
+        </div>
+        <div class="taste-bar reveal reveal-d4">
+          <div class="taste-bar-header"><span class="taste-bar-label">Warm Spice</span><span class="taste-bar-value">Moderate</span></div>
+          <div class="taste-bar-track"><div class="taste-bar-fill" style="--fill:58%"></div></div>
+        </div>
+        <div class="taste-bar reveal reveal-d4">
+          <div class="taste-bar-header"><span class="taste-bar-label">Tobacco</span><span class="taste-bar-value">Subtle</span></div>
+          <div class="taste-bar-track"><div class="taste-bar-fill" style="--fill:40%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flavor Wheel SVG -->
+    <div class="reveal reveal-d2">
+      <svg viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:340px;display:block;margin:0 auto">
+        <!-- Grid circles -->
+        <circle cx="170" cy="170" r="150" fill="none" stroke="rgba(212,160,74,.07)" stroke-width="1"/>
+        <circle cx="170" cy="170" r="110" fill="none" stroke="rgba(212,160,74,.09)" stroke-width="1"/>
+        <circle cx="170" cy="170" r="70"  fill="none" stroke="rgba(212,160,74,.11)" stroke-width="1"/>
+        <circle cx="170" cy="170" r="30"  fill="none" stroke="rgba(212,160,74,.18)" stroke-width="1"/>
+        <!-- Spokes: 0°,60°,120°,180°,240°,300° (clockwise from top) -->
+        <line x1="170" y1="170" x2="170"   y2="20"   stroke="rgba(212,160,74,.18)" stroke-width="1"/>
+        <line x1="170" y1="170" x2="300"   y2="95"   stroke="rgba(212,160,74,.18)" stroke-width="1"/>
+        <line x1="170" y1="170" x2="300"   y2="245"  stroke="rgba(212,160,74,.18)" stroke-width="1"/>
+        <line x1="170" y1="170" x2="170"   y2="320"  stroke="rgba(212,160,74,.18)" stroke-width="1"/>
+        <line x1="170" y1="170" x2="40"    y2="245"  stroke="rgba(212,160,74,.18)" stroke-width="1"/>
+        <line x1="170" y1="170" x2="40"    y2="95"   stroke="rgba(212,160,74,.18)" stroke-width="1"/>
+        <!--
+          Points (radius 150, scores: vanilla=.92, fruit=.78, choc=.65, spice=.58, tobacco=.40, honey=.72)
+          Vanilla  0°:  r=138 → (170, 32)
+          Fruit   60°:  r=117 → (170+101, 170-58) = (271,112)
+          Choc   120°:  r=97  → (170+84,  170+49) = (254,219)
+          Spice  180°:  r=87  → (170,     257)
+          Tobacco240°:  r=60  → (170-52,  170+30) = (118,200)
+          Honey  300°:  r=108 → (170-94,  170-54) = (76,116)
+        -->
+        <polygon
+          points="170,32 271,112 254,219 170,257 118,200 76,116"
+          fill="rgba(212,160,74,.13)"
+          stroke="rgba(212,160,74,.75)"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <!-- Data points -->
+        <circle cx="170" cy="32"  r="4" fill="var(--amber)"/>
+        <circle cx="271" cy="112" r="4" fill="var(--amber)"/>
+        <circle cx="254" cy="219" r="4" fill="var(--amber)"/>
+        <circle cx="170" cy="257" r="4" fill="var(--amber)"/>
+        <circle cx="118" cy="200" r="4" fill="var(--amber)"/>
+        <circle cx="76"  cy="116" r="4" fill="var(--amber)"/>
+        <!-- Labels -->
+        <text x="170" y="10"  text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="rgba(212,160,74,.85)" letter-spacing="1">VANILLA / OAK</text>
+        <text x="308" y="96"  text-anchor="start"  font-family="Georgia,serif" font-size="9" fill="rgba(212,160,74,.85)" letter-spacing="1">DRIED</text>
+        <text x="308" y="107" text-anchor="start"  font-family="Georgia,serif" font-size="9" fill="rgba(212,160,74,.85)" letter-spacing="1">FRUIT</text>
+        <text x="308" y="228" text-anchor="start"  font-family="Georgia,serif" font-size="9" fill="rgba(212,160,74,.85)" letter-spacing="1">DARK</text>
+        <text x="308" y="239" text-anchor="start"  font-family="Georgia,serif" font-size="9" fill="rgba(212,160,74,.85)" letter-spacing="1">CHOC.</text>
+        <text x="170" y="338" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="rgba(212,160,74,.85)" letter-spacing="1">WARM SPICE</text>
+        <text x="5"   y="200" text-anchor="start"  font-family="Georgia,serif" font-size="9" fill="rgba(212,160,74,.85)" letter-spacing="1">TOBACCO</text>
+        <text x="62"  y="108" text-anchor="end"    font-family="Georgia,serif" font-size="9" fill="rgba(212,160,74,.85)" letter-spacing="1">HONEY /</text>
+        <text x="62"  y="119" text-anchor="end"    font-family="Georgia,serif" font-size="9" fill="rgba(212,160,74,.85)" letter-spacing="1">CARAMEL</text>
+        <!-- Centre label -->
+        <text x="170" y="166" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="rgba(212,160,74,.5)" letter-spacing="2">WOODFORD</text>
+        <text x="170" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="7"  fill="rgba(212,160,74,.35)" letter-spacing="3">RESERVE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE CRAFT ── -->
+<section id="craft">
+  <div class="craft-inner">
+    <div class="craft-intro reveal">
+      <div class="section-eyebrow" style="text-align:center">The Process</div>
+      <h2 class="section-title" style="text-align:center">From barrel to <em>your hands</em>.</h2>
+      <p>Every bottle passes through four careful steps before it reaches yours. The same craftsman. The same process. Every time.</p>
+    </div>
+    <div class="craft-steps">
+      <div class="craft-step reveal reveal-d1">
+        <div class="step-number">01</div>
+        <h3>Select</h3>
+        <p>We hand-pick each bottle from a specific production run. Only bottles with perfect glass clarity pass inspection.</p>
+      </div>
+      <div class="craft-step reveal reveal-d2">
+        <div class="step-number">02</div>
+        <h3>Design</h3>
+        <p>You send your inscription. Our artisan hand-draws the layout and sends you a digital proof within 48 hours.</p>
+      </div>
+      <div class="craft-step reveal reveal-d3">
+        <div class="step-number">03</div>
+        <h3>Engrave</h3>
+        <p>A diamond-tipped stylus cuts your words directly into the glass at our Louisville studio. Each pass is checked by eye.</p>
+      </div>
+      <div class="craft-step reveal reveal-d4">
+        <div class="step-number">04</div>
+        <h3>Deliver</h3>
+        <p>Your bottle ships in a custom pine crate with a signed certificate of authenticity. Fully insured, signature required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENGRAVING CUSTOMIZER ── -->
+<section id="engraving">
+  <div class="engraving-inner">
+    <div class="engraving-header">
+      <div class="section-eyebrow reveal">The Engraving</div>
+      <h2 class="section-title reveal reveal-d1">A finish you won't find <em>anywhere else</em>.</h2>
+      <p class="reveal reveal-d2">Type your inscription below and watch it appear on the label.</p>
+    </div>
+    <div class="engraving-layout">
+      <div class="engraving-preview reveal">
+        <div class="preview-label">
+          <div class="pl-brand">Woodford</div>
+          <div class="pl-sub">Reserve</div>
+          <hr>
+          <div class="pl-edition">No. — / 100</div>
+          <div class="pl-inscription" id="preview-text">Your inscription<br>appears here.</div>
+        </div>
+        <div class="engraving-caption">Live preview</div>
+      </div>
+      <div class="engraving-form reveal reveal-d2">
+        <h3>Make it yours.</h3>
+        <p>Up to four lines. A name, a date, a toast — or a line only two people would understand.</p>
+        <div class="form-group">
+          <label>Line 1</label>
+          <input type="text" id="line1" placeholder="For the man who taught me everything" maxlength="40" oninput="updatePreview()">
+        </div>
+        <div class="form-group">
+          <label>Line 2</label>
+          <input type="text" id="line2" placeholder="Happy 60th, Dad" maxlength="40" oninput="updatePreview()">
+        </div>
+        <div class="form-group">
+          <label>Line 3 (optional)</label>
+          <input type="text" id="line3" placeholder="" maxlength="40" oninput="updatePreview()">
+        </div>
+        <div class="form-group">
+          <label>Line 4 (optional)</label>
+          <input type="text" id="line4" placeholder="" maxlength="40" oninput="updatePreview()">
+        </div>
+        <p class="engraving-note">We send a digital proof for your approval before any glass is touched. No cuts without your sign-off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section id="features">
+  <div class="features-inner">
+    <div class="section-eyebrow reveal">What's Included</div>
+    <h2 class="section-title reveal reveal-d1">Everything in <em>the collection</em>.</h2>
+    <p class="features-sub reveal reveal-d2">One price. One experience. Nothing left out.</p>
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-d1">
+        <div class="feature-numeral">I</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 4 L24 44" stroke="rgba(212,160,74,.35)" stroke-width="1"/>
+            <ellipse cx="24" cy="36" rx="14" ry="8" stroke="rgba(212,160,74,.6)" stroke-width="1"/>
+            <path d="M10 36 L10 14 Q10 7 24 7 Q38 7 38 14 L38 36" stroke="rgba(212,160,74,.6)" stroke-width="1" fill="rgba(212,160,74,.07)"/>
+            <path d="M15 22 Q15 18 24 18 Q33 18 33 22" stroke="rgba(212,160,74,.3)" stroke-width="0.8"/>
+          </svg>
+        </div>
+        <h3>Your Inscription</h3>
+        <p>Up to four lines of personalized text, engraved directly into the glass with a diamond stylus. Permanent, dishwasher-safe, and built to outlast the bourbon.</p>
+      </div>
+      <div class="feature-card reveal reveal-d2">
+        <div class="feature-numeral">II</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="32" height="28" rx="2" stroke="rgba(212,160,74,.6)" stroke-width="1" fill="rgba(212,160,74,.07)"/>
+            <path d="M14 18 L34 18 M14 23 L30 23 M14 28 L26 28" stroke="rgba(212,160,74,.4)" stroke-width="0.8"/>
+            <path d="M30 34 L38 42" stroke="rgba(212,160,74,.5)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Numbered Certificate</h3>
+        <p>Each bottle ships with a signed, numbered certificate of authenticity — your bottle's edition number, inscription, and the craftsman's signature.</p>
+      </div>
+      <div class="feature-card reveal reveal-d3">
+        <div class="feature-numeral">III</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="16" width="36" height="26" rx="2" stroke="rgba(212,160,74,.6)" stroke-width="1" fill="rgba(212,160,74,.07)"/>
+            <path d="M6 21 L24 32 L42 21" stroke="rgba(212,160,74,.4)" stroke-width="0.8"/>
+            <path d="M14 9 L14 16 M34 9 L34 16" stroke="rgba(212,160,74,.4)" stroke-width="1" stroke-linecap="round"/>
+            <path d="M18 6 L30 6" stroke="rgba(212,160,74,.3)" stroke-width="0.8"/>
+          </svg>
+        </div>
+        <h3>Custom Wooden Crate</h3>
+        <p>Ships in a hand-assembled pine crate with a laser-engraved lid, kraft paper fill, and a handwritten note card from our Louisville studio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCARCITY ── -->
+<div class="scarcity">
+  <p>Only <strong>100</strong> bottles exist. Reservations close the moment the last one is claimed.</p>
+</div>
+
+<!-- ── RESERVE / CTA ── -->
+<section id="reserve">
+  <div class="reserve-inner">
+    <div class="section-eyebrow reveal">Reserve Yours</div>
+    <h2 class="section-title reveal reveal-d1">Claim one of the <em>hundred</em>.</h2>
+    <div class="reserve-divider reveal reveal-d2"></div>
+    <div class="price-tag reveal reveal-d3"><span class="currency">$</span>295</div>
+    <div class="price-sub reveal reveal-d3">Per bottle &middot; engraved &middot; shipped &middot; insured</div>
+    <a href="mailto:orders@reservecollection.example" class="cta cta-dark reveal reveal-d4"><span>Begin Your Order</span></a>
+    <p class="fine-print reveal reveal-d4">Shipping included to all 50 US states. Allow 3–4 weeks for engraving and delivery.<br>You must be 21 or older to order. A digital proof is sent before engraving begins.</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">The Reserve Collection</div>
+  <div class="footer-rule"></div>
+  <p>A limited release. 100 bottles. 100 stories.</p>
+  <ul class="footer-links">
+    <li><a href="#bottle">The Bottle</a></li>
+    <li><a href="#engraving">The Engraving</a></li>
+    <li><a href="mailto:orders@reservecollection.example">Contact</a></li>
+  </ul>
+  <p class="disclaimer">Please drink responsibly. Must be 21 or older to purchase alcohol. Woodford Reserve is a registered trademark of Brown-Forman Corporation. This is a hypothetical demonstration page and is not affiliated with or endorsed by Woodford Reserve or Brown-Forman Corporation. Void where prohibited by law.</p>
+</footer>
+
+<script>
+// ── Canvas particle system ──
+(function () {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function Particle() { this.reset(true); }
+  Particle.prototype.reset = function (stagger) {
+    this.x     = rand(0, W);
+    this.y     = stagger ? rand(0, H) : rand(H * 0.5, H + 20);
+    this.r     = rand(1, 3.2);
+    this.vy    = rand(0.22, 0.7);
+    this.vx    = rand(-0.12, 0.12);
+    this.alpha = rand(0.08, 0.45);
+    this.life  = 0;
+    this.max   = rand(220, 440);
+  };
+  Particle.prototype.tick = function () {
+    this.y -= this.vy;
+    this.x += this.vx;
+    this.life++;
+    if (this.life > this.max || this.y < -8) this.reset(false);
+  };
+  Particle.prototype.draw = function () {
+    const t = this.life / this.max;
+    const a = this.alpha * Math.sin(t * Math.PI);
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(212,160,74,' + a + ')';
+    ctx.fill();
+  };
+
+  for (let i = 0; i < 70; i++) particles.push(new Particle());
+
+  (function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(function (p) { p.tick(); p.draw(); });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+// ── Scroll reveal ──
+var revealObs = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function (el) { revealObs.observe(el); });
+// Hero items reveal immediately
+document.querySelectorAll('.hero .reveal').forEach(function (el) { el.classList.add('visible'); });
+
+// ── Taste bars animate on scroll ──
+var barSection = document.querySelector('.taste-bars');
+if (barSection) {
+  var barObs = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) {
+      barSection.querySelectorAll('.taste-bar-fill').forEach(function (b) { b.classList.add('animated'); });
+      barObs.unobserve(barSection);
+    }
+  }, { threshold: 0.3 });
+  barObs.observe(barSection);
+}
+
+// ── Engraving live preview ──
+function updatePreview() {
+  var lines = ['line1','line2','line3','line4']
+    .map(function (id) { return document.getElementById(id).value.trim(); })
+    .filter(function (v) { return v !== ''; });
+  var el = document.getElementById('preview-text');
+  el.innerHTML = lines.length ? lines.join('<br>') : 'Your inscription<br>appears here.';
+}
+
+// ── Animated bottle counter ──
+(function () {
+  var el = document.getElementById('bottles-left');
+  var target = 73, dur = 1800, start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / dur, 1);
+    var e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(100 - (100 - target) * e);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  setTimeout(function () { requestAnimationFrame(step); }, 500);
+})();
+
+// ── Mobile nav ──
+document.querySelectorAll('#nav-links a').forEach(function (a) {
+  a.addEventListener('click', function () {
+    document.getElementById('nav-links').classList.remove('open');
+  });
+});
+
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var href = a.getAttribute('href');
+    if (href === '#') return;
+    var target = document.querySelector(href);
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
 </body>
 </html>
